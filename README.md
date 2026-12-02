@@ -195,13 +195,3 @@ pytest && ruff check . && ruff format --check .
 CI runs lint, the tests on Python 3.11 to 3.13, the demo, a README catalog drift check,
 and builds the egress image and checks that it passes on an internal-only Docker
 network. MIT licensed. All bundled data is fictional.
-
-## About
-
-Built by **Select AI Advisor**: independent advisory on enterprise AI deployment, ROI,
-and governance.
-
-_[Bio placeholder: two or three sentences on background and the kinds of organizations
-you advise.]_
-
-_[Contact placeholder: link to website or booking page.]_
