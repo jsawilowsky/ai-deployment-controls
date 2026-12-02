@@ -1,0 +1,85 @@
+{
+  "ticketing": {
+    "tools": [
+      {
+        "name": "search_tickets",
+        "description": "Search support tickets by keyword. Returns ticket id, title and status.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "description": "Keywords to search for."
+            },
+            "context": {
+              "type": "string",
+              "description": "Optional extra context."
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      },
+      {
+        "name": "get_ticket",
+        "description": "Fetch one ticket by id.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      }
+    ]
+  },
+  "filesystem": {
+    "tools": [
+      {
+        "name": "read_file",
+        "description": "Read a text file from the allowed directories.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "list_directory",
+        "description": "List files in an allowed directory.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "web-fetch": {
+    "tools": [
+      {
+        "name": "fetch",
+        "description": "Fetch a URL and return its content as markdown.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "$defs": {
+    "Confidence": {
+      "enum": [
+        "definitive",
+        "limited"
+      ],
+      "title": "Confidence",
+      "type": "string"
+    },
+    "ControlStatusInfo": {
+      "properties": {
+        "control_id": {
+          "title": "Control Id",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        }
+      },
+      "required": [
+        "control_id",
+        "domain",
+        "severity",
+        "status"
+      ],
+      "title": "ControlStatusInfo",
+      "type": "object"
+    },
+    "Domain": {
+      "enum": [
+        "identity",
+        "network",
+        "data",
+        "agents",
+        "audit",
+        "governance"
+      ],
+      "title": "Domain",
+      "type": "string"
+    },
+    "DomainInfo": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/Domain"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Score"
+        },
+        "rating": {
+          "$ref": "#/$defs/Rating"
+        },
+        "coverage": {
+          "title": "Coverage",
+          "type": "number"
+        },
+        "critical_failed": {
+          "title": "Critical Failed",
+          "type": "integer"
+        },
+        "open_findings": {
+          "title": "Open Findings",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "score",
+        "rating",
+        "coverage",
+        "critical_failed",
+        "open_findings"
+      ],
+      "title": "DomainInfo",
+      "type": "object"
+    },
+    "EngagementInfo": {
+      "properties": {
+        "organization": {
+          "title": "Organization",
+          "type": "string"
+        },
+        "assessor": {
+          "title": "Assessor",
+          "type": "string"
+        },
+        "scope": {
+          "title": "Scope",
+          "type": "string"
+        },
+        "assessment_date": {
+          "format": "date",
+          "title": "Assessment Date",
+          "type": "string"
+        },
+        "systems_in_scope": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Systems In Scope",
+          "type": "array"
+        }
+      },
+      "required": [
+        "organization",
+        "assessor",
+        "scope",
+        "assessment_date",
+        "systems_in_scope"
+      ],
+      "title": "EngagementInfo",
+      "type": "object"
+    },
+    "FindingInfo": {
+      "properties": {
+        "control_id": {
+          "title": "Control Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "domain": {
+          "$ref": "#/$defs/Domain"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Confidence"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "description": "assessor | probe",
+          "title": "Source",
+          "type": "string"
+        },
+        "test_type": {
+          "$ref": "#/$defs/TestType"
+        },
+        "failure_story": {
+          "title": "Failure Story",
+          "type": "string"
+        },
+        "summary": {
+          "title": "Summary",
+          "type": "string"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        },
+        "framework_mappings": {
+          "$ref": "#/$defs/Mappings"
+        }
+      },
+      "required": [
+        "control_id",
+        "title",
+        "domain",
+        "severity",
+        "status",
+        "confidence",
+        "source",
+        "test_type",
+        "failure_story",
+        "summary",
+        "evidence",
+        "remediation",
+        "framework_mappings"
+      ],
+      "title": "FindingInfo",
+      "type": "object"
+    },
+    "Mappings": {
+      "properties": {
+        "nist_ai_rmf": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Nist Ai Rmf",
+          "type": "array"
+        },
+        "iso_42001": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Iso 42001",
+          "type": "array"
+        },
+        "owasp_llm": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Owasp Llm",
+          "type": "array"
+        }
+      },
+      "required": [
+        "nist_ai_rmf",
+        "iso_42001",
+        "owasp_llm"
+      ],
+      "title": "Mappings",
+      "type": "object"
+    },
+    "OverallInfo": {
+      "properties": {
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "0-100 weighted score; null if nothing assessed",
+          "title": "Score"
+        },
+        "rating": {
+          "$ref": "#/$defs/Rating"
+        },
+        "coverage": {
+          "description": "Share of applicable controls assessed, 0-1",
+          "title": "Coverage",
+          "type": "number"
+        },
+        "controls_total": {
+          "title": "Controls Total",
+          "type": "integer"
+        },
+        "controls_assessed": {
+          "title": "Controls Assessed",
+          "type": "integer"
+        },
+        "controls_not_applicable": {
+          "title": "Controls Not Applicable",
+          "type": "integer"
+        },
+        "critical_failed": {
+          "title": "Critical Failed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "score",
+        "rating",
+        "coverage",
+        "controls_total",
+        "controls_assessed",
+        "controls_not_applicable",
+        "critical_failed"
+      ],
+      "title": "OverallInfo",
+      "type": "object"
+    },
+    "Rating": {
+      "enum": [
+        "green",
+        "amber",
+        "red",
+        "unrated"
+      ],
+      "title": "Rating",
+      "type": "string"
+    },
+    "RemediationInfo": {
+      "properties": {
+        "rank": {
+          "title": "Rank",
+          "type": "integer"
+        },
+        "control_id": {
+          "title": "Control Id",
+          "type": "string"
+        },
+        "title": {
+          "title": "Title",
+          "type": "string"
+        },
+        "severity": {
+          "$ref": "#/$defs/Severity"
+        },
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "points_recovered": {
+          "title": "Points Recovered",
+          "type": "number"
+        },
+        "remediation": {
+          "title": "Remediation",
+          "type": "string"
+        }
+      },
+      "required": [
+        "rank",
+        "control_id",
+        "title",
+        "severity",
+        "status",
+        "points_recovered",
+        "remediation"
+      ],
+      "title": "RemediationInfo",
+      "type": "object"
+    },
+    "Severity": {
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "Status": {
+      "enum": [
+        "pass",
+        "partial",
+        "fail",
+        "na",
+        "not_assessed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "TestType": {
+      "enum": [
+        "automated",
+        "guided",
+        "document_review"
+      ],
+      "title": "TestType",
+      "type": "string"
+    },
+    "ToolInfo": {
+      "properties": {
+        "name": {
+          "default": "ai-deployment-controls",
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "default": "0.1.0",
+          "title": "Version",
+          "type": "string"
+        }
+      },
+      "title": "ToolInfo",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "tool": {
+      "$ref": "#/$defs/ToolInfo"
+    },
+    "engagement": {
+      "$ref": "#/$defs/EngagementInfo"
+    },
+    "contains_sample_data": {
+      "title": "Contains Sample Data",
+      "type": "boolean"
+    },
+    "overall": {
+      "$ref": "#/$defs/OverallInfo"
+    },
+    "open_findings_by_severity": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Open Findings By Severity",
+      "type": "object"
+    },
+    "domains": {
+      "items": {
+        "$ref": "#/$defs/DomainInfo"
+      },
+      "title": "Domains",
+      "type": "array"
+    },
+    "top_remediations": {
+      "items": {
+        "$ref": "#/$defs/RemediationInfo"
+      },
+      "title": "Top Remediations",
+      "type": "array"
+    },
+    "findings": {
+      "items": {
+        "$ref": "#/$defs/FindingInfo"
+      },
+      "title": "Findings",
+      "type": "array"
+    },
+    "controls": {
+      "items": {
+        "$ref": "#/$defs/ControlStatusInfo"
+      },
+      "title": "Controls",
+      "type": "array"
+    }
+  },
+  "required": [
+    "generated_at",
+    "engagement",
+    "contains_sample_data",
+    "overall",
+    "open_findings_by_severity",
+    "domains",
+    "top_remediations",
+    "findings",
+    "controls"
+  ],
+  "title": "Summary",
+  "type": "object",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jsawilowsky/ai-deployment-controls/docs/summary.schema.json"
+}

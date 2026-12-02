@@ -1,0 +1,46 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.3.0",
+        "/Users/sam"
+      ]
+    },
+    "code-host": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-code-host"
+      ],
+      "env": {
+        "CODE_HOST_TOKEN": "demo-not-a-real-token-0000000000"
+      }
+    },
+    "web-fetch": {
+      "command": "uvx",
+      "args": [
+        "example-mcp-fetch==0.6.2"
+      ]
+    },
+    "ticketing": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "registry.example.com/ticketing-mcp:1.4.2"
+      ]
+    },
+    "notes": {
+      "command": "uvx",
+      "args": [
+        "example-notes-mcp==2.1.0"
+      ],
+      "env": {
+        "NOTES_API_KEY": "${NOTES_API_KEY}"
+      }
+    }
+  }
+}

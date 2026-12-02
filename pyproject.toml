@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-deployment-controls"
+version = "0.1.0"
+description = "An executable security and governance checklist for enterprise AI deployments: a checklist that tests itself."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jack Sawilowsky" }]
+requires-python = ">=3.11"
+keywords = ["ai-security", "governance", "llm", "mcp", "rag", "agents", "audit", "checklist"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Information Technology",
+  "Intended Audience :: System Administrators",
+  "Topic :: Security",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "pydantic>=2.6",
+  "typer>=0.12",
+  "jinja2>=3.1",
+  "httpx>=0.27",
+  "dnspython>=2.6",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.6"]
+
+[project.scripts]
+controls = "ai_deployment_controls.cli:app"
+adc = "ai_deployment_controls.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/jsawilowsky/ai-deployment-controls"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_deployment_controls"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"controls" = "ai_deployment_controls/_controls"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["B008"]  # Typer uses function calls in argument defaults
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

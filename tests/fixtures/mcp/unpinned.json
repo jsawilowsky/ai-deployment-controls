@@ -1,0 +1,64 @@
+{
+  "mcpServers": {
+    "npx-none": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-github"
+      ]
+    },
+    "npx-latest": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "example-mcp-slack@latest"
+      ]
+    },
+    "npx-range": {
+      "command": "npx",
+      "args": [
+        "example-mcp-jira@^2.0.0"
+      ]
+    },
+    "uvx-none": {
+      "command": "uvx",
+      "args": [
+        "example-mcp-sql"
+      ]
+    },
+    "uvx-from": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "example-mcp-git",
+        "mcp-git"
+      ]
+    },
+    "docker-none": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "--name",
+        "x",
+        "example/mcp-browser"
+      ]
+    },
+    "docker-latest": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "example/mcp-browser:latest"
+      ]
+    },
+    "pinned": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-calendar@3.1.0"
+      ]
+    }
+  }
+}

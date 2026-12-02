@@ -1,0 +1,12 @@
+{
+  "mcp": {
+    "servers": {
+      "git": {
+        "command": "uvx",
+        "args": [
+          "example-mcp-git"
+        ]
+      }
+    }
+  }
+}

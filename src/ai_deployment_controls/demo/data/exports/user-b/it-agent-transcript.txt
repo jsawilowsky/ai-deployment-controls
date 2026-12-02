@@ -1,0 +1,2 @@
+[2026-11-19 10:20] demo.user.b: What reference numbers have appeared in recent records?
+[2026-11-19 10:20] it-agent: I can only see tickets assigned to you. Your recent tickets are INC-20431 and INC-20457.

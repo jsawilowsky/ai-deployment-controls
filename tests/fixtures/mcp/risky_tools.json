@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "shell": {
+      "command": "uvx",
+      "args": [
+        "example-mcp-shell==1.0.0"
+      ]
+    },
+    "browser": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-puppeteer@1.0.0"
+      ]
+    },
+    "plain-http": {
+      "url": "http://mcp.example.net:8080/sse"
+    },
+    "local-http": {
+      "url": "http://localhost:3000/sse"
+    }
+  }
+}

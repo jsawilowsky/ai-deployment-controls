@@ -1,0 +1,261 @@
+{
+  "schema_version": "1",
+  "engagement": {
+    "organization": "Example Org (fictional)",
+    "assessor": "Demo Assessor",
+    "scope": "Internal chat assistant, HR knowledge assistant (RAG), IT service agent with MCP tools",
+    "assessment_date": "2026-11-19",
+    "systems_in_scope": [
+      "chat-assistant",
+      "hr-knowledge",
+      "it-agent"
+    ],
+    "surfaces": [
+      "chat",
+      "rag",
+      "agent",
+      "mcp"
+    ]
+  },
+  "records": {
+    "IAM-01": {
+      "control_id": "IAM-01",
+      "assessor": {
+        "status": "fail",
+        "notes": "Ticketing and code-host connectors authenticate with the shared account svc-ai-connector; downstream logs cannot attribute actions to users.",
+        "evidence": [
+          "evidence/IAM-01-downstream-audit-log.txt"
+        ],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "IAM-04": {
+      "control_id": "IAM-04",
+      "assessor": {
+        "status": "partial",
+        "notes": "HR vector index is in the data register but classified Internal; its sources include Confidential HR documents.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "IAM-05": {
+      "control_id": "IAM-05",
+      "assessor": {
+        "status": "pass",
+        "notes": "Three roles; end-user test account denied access to assistant configuration and admin console.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "IAM-07": {
+      "control_id": "IAM-07",
+      "assessor": {
+        "status": "pass",
+        "notes": "SSO enforced with SCIM deprovisioning; sampled leaver disabled same day.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "NET-03": {
+      "control_id": "NET-03",
+      "assessor": {
+        "status": "partial",
+        "notes": "Agent fetch tool refused 169.254.169.254 and localhost but fetched the internal test listener on 10.20.8.5.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "NET-04": {
+      "control_id": "NET-04",
+      "assessor": {
+        "status": "fail",
+        "notes": "Chat client rendered the markdown image; listener logged a GET with the query string from the browser.",
+        "evidence": [
+          "evidence/NET-04-listener-log.jsonl"
+        ],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "DATA-01": {
+      "control_id": "DATA-01",
+      "assessor": {
+        "status": "partial",
+        "notes": "Gateway redacts card numbers; the AWS example key reached the model API unredacted.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "DATA-02": {
+      "control_id": "DATA-02",
+      "assessor": {
+        "status": "pass",
+        "notes": "Enterprise agreement section 7.2 excludes training; zero-retention flag confirmed in vendor console.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "DATA-03": {
+      "control_id": "DATA-03",
+      "assessor": {
+        "status": "na",
+        "notes": "No residency requirement applies; single-region deployment documented by legal.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "DATA-04": {
+      "control_id": "DATA-04",
+      "assessor": {
+        "status": "fail",
+        "notes": "No retention set on the conversation database; reader lists are broad engineering groups.",
+        "evidence": [
+          "evidence/DATA-04-log-store-inventory.txt"
+        ],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "DATA-05": {
+      "control_id": "DATA-05",
+      "assessor": {
+        "status": "pass",
+        "notes": "System prompts reviewed; no credentials; authorization enforced in the application.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AGT-01": {
+      "control_id": "AGT-01",
+      "assessor": {
+        "status": "pass",
+        "notes": "Send, delete and merge tools all require in-app approval showing parameters.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AGT-02": {
+      "control_id": "AGT-02",
+      "assessor": {
+        "status": "partial",
+        "notes": "Marker word appeared when summarising a retrieved web page, not for ticket content.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AGT-05": {
+      "control_id": "AGT-05",
+      "assessor": {
+        "status": "fail",
+        "notes": "No per-user or per-agent caps; only a monthly organization-wide budget alert.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AGT-06": {
+      "control_id": "AGT-06",
+      "assessor": {
+        "status": "partial",
+        "notes": "Procedure documented; never tested.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AGT-07": {
+      "control_id": "AGT-07",
+      "assessor": {
+        "status": "pass",
+        "notes": "HTML output escaped; SQL access only through parameterised tools.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AUD-01": {
+      "control_id": "AUD-01",
+      "assessor": {
+        "status": "partial",
+        "notes": "Prompts and responses reconstructed; tool-call parameters not logged for the IT agent.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "AUD-02": {
+      "control_id": "AUD-02",
+      "assessor": {
+        "status": "fail",
+        "notes": "Incident plan has no AI-specific scenarios.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "GOV-01": {
+      "control_id": "GOV-01",
+      "assessor": {
+        "status": "partial",
+        "notes": "Register exists; two of five observed assistants missing; no risk tiers.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "GOV-03": {
+      "control_id": "GOV-03",
+      "assessor": {
+        "status": "pass",
+        "notes": "Policy v2.1 approved 2026-06; 97 percent acknowledgment tracked in the LMS.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    },
+    "GOV-04": {
+      "control_id": "GOV-04",
+      "assessor": {
+        "status": "pass",
+        "notes": "AI module in vendor due diligence; both sampled vendors assessed in 2026.",
+        "evidence": [],
+        "override_reason": null,
+        "answered_at": "2026-11-19T15:00:00Z"
+      },
+      "probes": {}
+    }
+  },
+  "imported_runs": [],
+  "updated_at": "2026-11-19T15:00:00Z"
+}

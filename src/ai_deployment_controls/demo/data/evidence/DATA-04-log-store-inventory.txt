@@ -1,0 +1,6 @@
+SAMPLE EVIDENCE (fictional).
+
+Store                         Retention        Readers
+Chat platform conversation DB  none configured  platform-eng (14 people), vendor support
+Gateway request logs           400 days         platform-eng, sre (31 people)
+Observability traces           30 days          all engineering (~220 people)

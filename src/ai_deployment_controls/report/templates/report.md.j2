@@ -1,0 +1,84 @@
+# AI deployment security & governance assessment: {{ engagement.organization }}
+
+{% if sample %}
+> **Contains bundled sample data.** Produced by `controls demo` for a fictional organization.
+
+{% endif %}
+**Date:** {{ engagement.assessment_date }}{% if engagement.assessor %} · **Assessor:** {{ engagement.assessor }}{% endif %}{% if engagement.scope %} · **Scope:** {{ engagement.scope }}{% endif %}
+
+
+## Executive summary
+
+| Overall score | Rating | Critical open | High open | Controls failed | Coverage |
+|---|---|---|---|---|---|
+| **{{ overall.score | pct }} / 100** | {{ overall.rating.value | upper }} | {{ open_by_sev.critical }} | {{ open_by_sev.high }} | {{ failed_total }} | {{ (overall.coverage * 100) | round | int }}% ({{ overall.controls_assessed }} of {{ applicable }}) |
+
+### Score by domain
+
+| Domain | Score | Rating | Open findings | Assessed |
+|---|---|---|---|---|
+{% for d in domains %}
+| {{ d.title }} | {{ d.score | pct }} | {{ d.rating.value }} | {{ d.open_findings }} | {{ d.controls_assessed }}/{{ d.controls_total - d.controls_not_applicable }} |
+{% endfor %}
+
+### Top {{ top | length }} remediations by risk reduction
+
+{% for r in top %}
+{{ loop.index }}. **{{ r.control_id }} {{ r.title }}** ({{ r.severity.value }}, currently {{ r.status.value | status_label | lower }}, +{{ r.points_recovered }} pts): {{ r.remediation | first_sentence }}
+{% else %}
+No open findings.
+{% endfor %}
+
+_Weighted score: critical 10, high 5, medium 2, low 1; pass counts fully, partial half, fail zero. Not-assessed and N/A controls are excluded and shown as coverage. Green ≥ 85, amber ≥ 65, red below. A failed critical control caps its domain at red and the overall rating at amber._
+
+## Findings ({{ findings | length }})
+
+{% for item in findings %}{% set c = item.control %}{% set e = item.eff %}
+### {{ c.id }} {{ c.title }}
+
+**Severity:** {{ c.severity.value }} · **Status:** {{ e.status.value | status_label }} · **Basis:** {{ c.test_type.value | replace('_', ' ') }}{% if c.probe %} (`{{ c.probe }}`){% endif %}, source {{ e.source }}{% if e.confidence %}, confidence {{ e.confidence.value }}{% endif %}
+
+
+> {{ c.failure_story }}
+
+{% if e.summary %}**What we found:** {{ e.summary }}
+
+{% endif %}
+{% if e.conflict %}**Note:** {{ e.conflict }}
+
+{% endif %}
+{% if e.override_reason %}**Assessor override:** {{ e.override_reason }}
+
+{% endif %}
+{% if e.source != 'probe' or e.probe_summaries | length > 1 %}{% for s in e.probe_summaries %}- {{ s }}
+{% endfor %}{% endif %}
+{% if e.findings or e.evidence %}
+**Evidence:**
+
+{% for f in e.findings %}
+- **{{ f.title }}**{% if f.rule %} [{{ f.rule }}]{% endif %}{% if f.location %} at `{{ f.location }}`{% endif %}{% if f.detail %}: {{ f.detail | replace('\n', ' ') }}{% endif %}
+
+{% endfor %}
+{% for p in e.evidence %}
+- `{{ p }}`
+{% endfor %}
+
+{% endif %}
+**Remediation:** {{ c.remediation | trim | replace('\n', ' ') }}
+
+**Frameworks:** NIST AI RMF: {{ c.framework_mappings.nist_ai_rmf | join(', ') or '—' }} · ISO/IEC 42001: {{ c.framework_mappings.iso_42001 | join(', ') or '—' }} · OWASP LLM (2025): {% for o in c.framework_mappings.owasp_llm %}{{ o | owasp }}{{ ', ' if not loop.last }}{% else %}—{% endfor %}
+
+
+{% else %}
+No failed or partial controls.
+{% endfor %}
+## All controls
+
+| ID | Control | Severity | Test | Status | Source |
+|---|---|---|---|---|---|
+{% for item in controls %}{% set c = item.control %}{% set e = item.eff %}
+| {{ c.id }} | {{ c.title }} | {{ c.severity.value }} | {{ c.test_type.value | replace('_', ' ') }} | {{ e.status.value | status_label }}{% if e.confidence and e.confidence.value == 'limited' %} (limited){% endif %} | {{ e.source if e.source != 'none' else '' }} |
+{% endfor %}
+
+---
+_Generated {{ generated_at }} by ai-deployment-controls {{ version }}. Probes are read-only and non-destructive._

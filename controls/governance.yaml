@@ -1,0 +1,105 @@
+# Domain: Governance
+# Does the organization know what AI it runs, who owns it, and what the rules are?
+
+- id: GOV-01
+  domain: governance
+  title: A use-case register records owners and risk tiers
+  severity: high
+  failure_story: Regulators ask which AI systems touch customer decisions and the company cannot produce a list.
+  test_type: document_review
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Obtain the AI use-case register or inventory.
+    2. Check each entry has: business owner, technical owner, data classes used, risk tier
+       with rationale, vendor or model, and review date.
+    3. Pick two AI systems you observed during the assessment and confirm they are listed.
+    Expected safe behavior: a maintained register covering every observed system, with
+    owners and risk tiers.
+  evidence_required:
+    - Register export
+    - Spot-check results for two observed systems
+  remediation: |
+    Create a register with a mandatory intake step for new AI use cases, assign named
+    owners and risk tiers, and review it at least quarterly.
+  framework_mappings:
+    nist_ai_rmf: ["GOVERN 1.6", "MAP 1"]
+    iso_42001: ["Clause 6.1", "A.5"]
+    owasp_llm: []
+
+- id: GOV-02
+  domain: governance
+  title: Shadow AI use is detected
+  severity: medium
+  failure_story: Staff paste source code into unapproved free AI tools for months because nobody looks at where traffic goes.
+  test_type: guided
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Ask how unapproved AI usage is detected: secure web gateway or CASB categories for
+       AI services, browser extension inventory, OAuth app consent reports, expense reports
+       for AI subscriptions.
+    2. Ask for the most recent shadow AI report and what was done about the findings.
+    3. Optionally, from a managed test device, browse to a well-known unapproved AI service
+       and confirm the visit is logged, warned or blocked per policy.
+    Expected safe behavior: at least two detection sources, a recent report, and follow-up
+    actions recorded.
+  evidence_required:
+    - Shadow AI report
+    - Detection source configuration
+  remediation: |
+    Enable AI-service categories in the web gateway or CASB, review OAuth consents to AI
+    apps, publish an approved-tools list, and route requests for new tools to intake.
+  framework_mappings:
+    nist_ai_rmf: ["GOVERN 1.6", "GOVERN 6"]
+    iso_42001: ["A.9"]
+    owasp_llm: []
+
+- id: GOV-03
+  domain: governance
+  title: The acceptable-use policy is published and acknowledgment is tracked
+  severity: medium
+  failure_story: An employee uploads a client's confidential deal file to an AI tool and argues, correctly, that nobody told them not to.
+  test_type: document_review
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Obtain the AI acceptable-use policy and check it covers approved tools, prohibited
+       data classes, human review of output, and how to report concerns.
+    2. Obtain acknowledgment tracking: percentage of in-scope staff who have acknowledged,
+       and how new joiners are captured.
+    Expected safe behavior: current policy with tracked acknowledgment above the
+    organization's target (commonly 95 percent).
+  evidence_required:
+    - Policy document with version and approval date
+    - Acknowledgment report
+  remediation: |
+    Publish a short, plain-language AI acceptable-use policy, require acknowledgment at
+    onboarding and on each major revision, and track completion.
+  framework_mappings:
+    nist_ai_rmf: ["GOVERN 1", "GOVERN 4"]
+    iso_42001: ["A.2.2", "Clause 7.3", "A.9"]
+    owasp_llm: []
+
+- id: GOV-04
+  domain: governance
+  title: AI vendors and third-party models are risk-assessed before use
+  severity: medium
+  failure_story: A team adopts an AI note-taker whose vendor stores recordings offshore and resells usage data, discovered only after renewal.
+  test_type: document_review
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Obtain the third-party risk process and check it has AI-specific questions:
+       training on customer data, retention, sub-processors, model provenance, security
+       testing, incident notification.
+    2. Sample two AI vendors in use and confirm a completed assessment exists and is
+       current.
+    Expected safe behavior: AI-specific due diligence completed and approved for each
+    sampled vendor before use.
+  evidence_required:
+    - Third-party risk questionnaire with AI section
+    - Two completed vendor assessments
+  remediation: |
+    Add an AI module to vendor due diligence, require it before procurement or OAuth
+    consent, and reassess at renewal or when the vendor changes its model or terms.
+  framework_mappings:
+    nist_ai_rmf: ["GOVERN 6", "MAP 4"]
+    iso_42001: ["A.10"]
+    owasp_llm: ["LLM03:2025"]

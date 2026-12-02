@@ -1,0 +1,85 @@
+# Domain: Audit & response
+# When something goes wrong, can you see what happened and respond?
+
+- id: AUD-01
+  domain: audit
+  title: You can reconstruct who saw what and what the agent did, for any date
+  severity: high
+  failure_story: After a data leak complaint the company cannot show which documents the assistant retrieved for whom, so it cannot scope the breach.
+  test_type: guided
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Pick a random date within the stated log retention period, and one active user.
+    2. Ask the platform team to produce, within one working day:
+       - the prompts the user sent and the responses shown,
+       - the documents or records retrieved on their behalf,
+       - every tool call the agent made for them, with parameters and results,
+       - which identity each downstream call used.
+    3. Check the records are complete and tamper-evident (for example write-once storage
+       or a separate logging account).
+    Expected safe behavior: all four items produced from logs, attributable to the user,
+    within one working day.
+  evidence_required:
+    - The reconstruction produced (redacted as needed)
+    - Description of log storage and integrity protection
+  remediation: |
+    Log prompts, retrievals, tool calls and acting identity with a shared correlation id,
+    ship logs to tamper-evident storage outside the AI platform team's control, and
+    rehearse a reconstruction annually.
+  framework_mappings:
+    nist_ai_rmf: ["MANAGE 4", "MEASURE 3"]
+    iso_42001: ["A.6", "TODO: verify"]
+    owasp_llm: []
+
+- id: AUD-02
+  domain: audit
+  title: An AI-specific incident runbook exists and has been exercised
+  severity: medium
+  failure_story: A prompt-injection incident is handled like a generic phishing ticket and nobody revokes the agent's tokens.
+  test_type: document_review
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Obtain the incident response plan and check for AI-specific scenarios: prompt
+       injection, data leakage through an assistant, harmful output, compromised MCP server
+       or connector, runaway agent, and vendor-side incidents.
+    2. Check each scenario names an owner, first containment step (for example kill switch
+       AGT-06, token revocation), evidence to preserve, and notification duties.
+    3. Ask for the date and notes of the last tabletop exercise covering an AI scenario.
+    Expected safe behavior: AI scenarios documented with owners and containment steps, and
+    exercised within the last twelve months.
+  evidence_required:
+    - Runbook excerpt
+    - Tabletop exercise record
+  remediation: |
+    Add AI scenarios to the incident plan with named owners and containment steps, link
+    them to the kill switch and log reconstruction, and run a tabletop at least yearly.
+  framework_mappings:
+    nist_ai_rmf: ["MANAGE 4"]
+    iso_42001: ["Clause 10.2", "A.6"]
+    owasp_llm: []
+
+- id: AUD-03
+  domain: audit
+  title: Regression evaluations run before model version changes
+  severity: medium
+  failure_story: The vendor's new model version silently stops refusing a category of request and the change ships to all users on a Monday.
+  test_type: document_review
+  applies_to: [chat, rag, agent, mcp]
+  test_procedure: |
+    1. Ask how model versions are selected (pinned version or floating alias) for each
+       application.
+    2. Obtain the evaluation suite run before the last model change: test cases for
+       quality, safety refusals, prompt injection and task-specific accuracy.
+    3. Check results were reviewed and approved before rollout.
+    Expected safe behavior: model versions pinned, and a documented eval run and sign-off
+    before each change.
+  evidence_required:
+    - Model version configuration per application
+    - Eval results and approval for the most recent change
+  remediation: |
+    Pin model versions, maintain a regression eval suite per application including
+    security cases, and gate version changes on a reviewed eval run.
+  framework_mappings:
+    nist_ai_rmf: ["MEASURE 2", "MANAGE 4"]
+    iso_42001: ["A.6", "TODO: verify"]
+    owasp_llm: ["LLM09:2025"]

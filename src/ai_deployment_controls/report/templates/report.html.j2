@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Deployment Controls: {{ engagement.organization }}</title>
+<style>
+:root {
+  --ink: #16202e; --ink-2: #4a5568; --ink-3: #718096; --line: #e2e8f0; --bg: #ffffff;
+  --panel: #f7f9fc; --accent: #1f3a5f;
+  --green: #2f7d4f; --green-bg: #e6f4ec; --amber: #a15c07; --amber-bg: #fdf1dc;
+  --red: #b42318; --red-bg: #fde8e6; --grey: #718096; --grey-bg: #edf2f7;
+  --track: #edf2f7;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink: #e6ebf2; --ink-2: #b8c2d0; --ink-3: #8a96a8; --line: #2c3645; --bg: #111823;
+    --panel: #182130; --accent: #9cc0ea;
+    --green: #6cc08f; --green-bg: #173326; --amber: #e6a957; --amber-bg: #3a2a12;
+    --red: #f08a7f; --red-bg: #3d1a17; --grey: #a0aec0; --grey-bg: #222c3a; --track: #263142;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 24px 64px; }
+h1, h2, h3 { line-height: 1.25; margin: 0; }
+h2 { font-size: 20px; margin: 40px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+h3 { font-size: 16px; }
+p { margin: 0 0 8px; }
+code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.muted { color: var(--ink-3); }
+.sample { background: var(--amber-bg); color: var(--amber); border: 1px solid currentColor;
+  border-radius: 6px; padding: 8px 12px; margin-bottom: 20px; font-weight: 600; font-size: 14px; }
+header.cover { border-bottom: 3px solid var(--accent); padding-bottom: 18px; margin-bottom: 24px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+header.cover h1 { font-size: 28px; margin: 4px 0 10px; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 24px; color: var(--ink-2); font-size: 14px; }
+.meta b { color: var(--ink); font-weight: 600; }
+.top { display: grid; grid-template-columns: 260px 1fr; gap: 20px; }
+.scorebox { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
+.score { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+.score small { font-size: 18px; color: var(--ink-3); font-weight: 500; }
+.chip { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .04em; }
+.r-green { color: var(--green); background: var(--green-bg); }
+.r-amber { color: var(--amber); background: var(--amber-bg); }
+.r-red { color: var(--red); background: var(--red-bg); }
+.r-unrated { color: var(--grey); background: var(--grey-bg); }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.kpi { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.kpi .v { font-size: 30px; font-weight: 700; line-height: 1.1; }
+.kpi .l { font-size: 13px; color: var(--ink-2); }
+.kpi.alert .v { color: var(--red); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 24px; }
+.panel-title { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-3);
+  font-weight: 700; margin-bottom: 10px; }
+.domain { display: grid; grid-template-columns: 150px 1fr 44px; gap: 10px; align-items: center;
+  padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.domain:last-child { border-bottom: 0; }
+.domain .sub { font-size: 12px; color: var(--ink-3); }
+.domain svg { display: block; width: 100%; height: 12px; }
+.domain .num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bar-track { fill: var(--track); }
+.bar-green { fill: var(--green); } .bar-amber { fill: var(--amber); } .bar-red { fill: var(--red); }
+ol.remed { list-style: none; margin: 0; padding: 0; counter-reset: r; }
+ol.remed li { counter-increment: r; display: grid; grid-template-columns: 28px 1fr auto; gap: 8px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+ol.remed li:last-child { border-bottom: 0; }
+ol.remed li::before { content: counter(r); font-weight: 700; color: var(--accent); }
+.pts { font-weight: 700; color: var(--green); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.method { margin-top: 22px; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 10px; }
+.sev { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 11.5px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .03em; border: 1px solid currentColor; }
+.sev-critical { color: var(--red); } .sev-high { color: var(--amber); }
+.sev-medium { color: var(--accent); } .sev-low { color: var(--grey); }
+.st { display: inline-block; border-radius: 4px; padding: 1px 7px; font-size: 12px; font-weight: 600; }
+.st-fail { color: var(--red); background: var(--red-bg); }
+.st-partial { color: var(--amber); background: var(--amber-bg); }
+.st-pass { color: var(--green); background: var(--green-bg); }
+.st-na, .st-not_assessed { color: var(--grey); background: var(--grey-bg); }
+.finding { border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin-bottom: 14px; break-inside: avoid; }
+.finding-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.finding-head h3 { flex: 1 1 320px; }
+.fid { font: 600 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-3); margin-right: 6px; }
+.story { border-left: 3px solid var(--red); padding: 2px 0 2px 12px; margin: 6px 0 12px; color: var(--ink-2); font-style: italic; }
+dl.f { display: grid; grid-template-columns: 130px 1fr; gap: 6px 14px; margin: 0; font-size: 14px; }
+dl.f dt { color: var(--ink-3); font-weight: 600; }
+dl.f dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+ul.ev { margin: 0; padding-left: 18px; }
+ul.ev li { margin-bottom: 3px; }
+.loc { font: 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-3); }
+.conflict { color: var(--amber); font-weight: 600; }
+details { margin-top: 10px; font-size: 14px; }
+summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+pre.proc { white-space: pre-wrap; background: var(--panel); border-radius: 6px; padding: 10px 12px; margin: 8px 0 0;
+  font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-3); }
+footer { margin-top: 48px; font-size: 12.5px; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 12px; }
+.page-break { break-before: page; }
+@media (max-width: 760px) {
+  main { padding: 20px 16px 48px; }
+  .top, .cols { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .domain { grid-template-columns: 1fr 44px; }
+  .domain svg { grid-column: 1 / -1; grid-row: 2; }
+  dl.f { grid-template-columns: 1fr; }
+  dl.f dt { margin-top: 6px; }
+}
+@media print {
+  body { font-size: 12.5px; }
+  main { padding: 0; max-width: none; }
+  details { display: none; }
+  .finding { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+{% if sample %}
+<div class="sample">Contains bundled sample data. This report was produced by <code>controls demo</code> for a fictional organization.</div>
+{% endif %}
+
+<section id="executive-summary">
+<header class="cover">
+  <div class="eyebrow">AI deployment security &amp; governance assessment</div>
+  <h1>{{ engagement.organization }}</h1>
+  <div class="meta">
+    <span><b>Date</b> {{ engagement.assessment_date }}</span>
+    {% if engagement.assessor %}<span><b>Assessor</b> {{ engagement.assessor }}</span>{% endif %}
+    {% if engagement.scope %}<span><b>Scope</b> {{ engagement.scope }}</span>{% endif %}
+  </div>
+</header>
+
+<div class="top">
+  <div class="scorebox">
+    <div class="panel-title">Overall score</div>
+    <div class="score">{{ overall.score | pct }}<small> / 100</small></div>
+    <div style="margin-top:10px"><span class="chip r-{{ overall.rating.value }}">{{ overall.rating.value }}</span></div>
+    <p class="muted" style="margin-top:10px;font-size:13px">{{ overall.controls_assessed }} of {{ applicable }} applicable controls assessed ({{ (overall.coverage * 100) | round | int }}% coverage)</p>
+  </div>
+  <div>
+    <div class="kpis">
+      <div class="kpi{% if open_by_sev.critical %} alert{% endif %}"><div class="v">{{ open_by_sev.critical }}</div><div class="l">Critical findings open</div></div>
+      <div class="kpi"><div class="v">{{ open_by_sev.high }}</div><div class="l">High findings open</div></div>
+      <div class="kpi"><div class="v">{{ failed_total }}</div><div class="l">Controls failed</div></div>
+      <div class="kpi"><div class="v">{{ (overall.coverage * 100) | round | int }}%</div><div class="l">Coverage</div></div>
+    </div>
+    <p style="margin-top:14px;color:var(--ink-2)">
+    {% if overall.score is none %}No controls have been assessed yet.
+    {% elif overall.critical_failed %}{{ overall.critical_failed }} critical control{{ 's' if overall.critical_failed != 1 }} failed. Each one is a direct path to a serious incident; they should be fixed before AI use expands further.
+    {% elif overall.rating.value == 'green' %}No critical control failed and the weighted score is strong. Keep re-testing after platform and model changes.
+    {% else %}No critical control failed, but the gaps below should be closed on a defined timeline.
+    {% endif %}
+    </p>
+  </div>
+</div>
+
+<div class="cols">
+  <div>
+    <div class="panel-title">Score by domain</div>
+    {% for d in domains %}
+    <div class="domain">
+      <div>{{ d.title }}<div class="sub">{{ d.open_findings }} open · {{ d.controls_assessed }}/{{ d.controls_total - d.controls_not_applicable }} assessed</div></div>
+      <svg viewBox="0 0 100 12" preserveAspectRatio="none" role="img" aria-label="{{ d.title }} score {{ d.score | pct }}">
+        <rect class="bar-track" x="0" y="0" width="100" height="12" rx="2"></rect>
+        {% if d.score is not none %}<rect class="bar-{{ d.rating.value }}" x="0" y="0" width="{{ [d.score, 1] | max }}" height="12" rx="2"></rect>{% endif %}
+      </svg>
+      <div class="num">{{ d.score | pct }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <div class="panel-title">Top {{ top | length }} remediations by risk reduction</div>
+    {% if top %}
+    <ol class="remed">
+      {% for r in top %}
+      <li>
+        <div><span class="fid">{{ r.control_id }}</span>{{ r.title }}<br><span class="sev sev-{{ r.severity.value }}">{{ r.severity.value }}</span> <span class="muted" style="font-size:13px">currently {{ r.status.value | status_label | lower }}</span></div>
+        <div class="pts">+{{ r.points_recovered }} pts</div>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="muted">No open findings.</p>
+    {% endif %}
+  </div>
+</div>
+
+<p class="method">Weighted score: critical 10, high 5, medium 2, low 1; pass counts fully, partial half, fail zero. Not-assessed and N/A controls are excluded from the score and shown as coverage. Green ≥ 85, amber ≥ 65, red below. A failed critical control caps its domain at red and the overall rating at amber. "Points recovered" is how much the overall score would rise if that control passed.</p>
+</section>
+
+<section class="page-break" id="findings">
+<h2>Findings ({{ findings | length }})</h2>
+{% if not findings %}<p class="muted">No failed or partial controls.</p>{% endif %}
+{% for item in findings %}{% set c = item.control %}{% set e = item.eff %}
+<article class="finding" id="{{ c.id }}">
+  <div class="finding-head">
+    <h3><span class="fid">{{ c.id }}</span>{{ c.title }}</h3>
+    <span class="sev sev-{{ c.severity.value }}">{{ c.severity.value }}</span>
+    <span class="st st-{{ e.status.value }}">{{ e.status.value | status_label }}</span>
+  </div>
+  <p class="story">{{ c.failure_story }}</p>
+  <dl class="f">
+    <dt>What we found</dt>
+    <dd>
+      {% if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+      {% if e.conflict %}<p class="conflict">{{ e.conflict }}</p>{% endif %}
+      {% if e.override_reason %}<p><b>Assessor override:</b> {{ e.override_reason }}</p>{% endif %}
+      {% if e.source != 'probe' or e.probe_summaries | length > 1 %}{% for s in e.probe_summaries %}<p class="muted">{{ s }}</p>{% endfor %}{% endif %}
+    </dd>
+    {% if e.findings or e.evidence %}
+    <dt>Evidence</dt>
+    <dd><ul class="ev">
+      {% for f in e.findings %}<li><b>{{ f.title }}</b>{% if f.rule %} <span class="muted">[{{ f.rule }}]</span>{% endif %}{% if f.location %}<br><span class="loc">{{ f.location }}</span>{% endif %}{% if f.detail %}<br>{{ f.detail }}{% endif %}</li>{% endfor %}
+      {% for p in e.evidence %}<li><span class="loc">{{ p }}</span></li>{% endfor %}
+    </ul></dd>
+    {% endif %}
+    <dt>Basis</dt>
+    <dd>{{ c.test_type.value | replace('_', ' ') }}{% if c.probe %} (<code>{{ c.probe }}</code> probe){% endif %} · source: {{ e.source }}{% if e.confidence %} · confidence: {{ e.confidence.value }}{% endif %}</dd>
+    <dt>Remediation</dt>
+    <dd>{{ c.remediation }}</dd>
+    <dt>Frameworks</dt>
+    <dd>
+      NIST AI RMF: {{ c.framework_mappings.nist_ai_rmf | join(', ') or '—' }}<br>
+      ISO/IEC 42001: {{ c.framework_mappings.iso_42001 | join(', ') or '—' }}<br>
+      OWASP LLM Top 10 (2025): {% for o in c.framework_mappings.owasp_llm %}{{ o | owasp }}{{ ', ' if not loop.last }}{% else %}—{% endfor %}
+    </dd>
+  </dl>
+  <details><summary>Test procedure and evidence required</summary>
+    <pre class="proc">{{ c.test_procedure }}</pre>
+    <p style="margin-top:8px"><b>Evidence required:</b> {{ c.evidence_required | join('; ') }}</p>
+  </details>
+</article>
+{% endfor %}
+</section>
+
+<section class="page-break" id="all-controls">
+<h2>All controls</h2>
+<div class="tablewrap">
+<table>
+  <thead><tr><th>ID</th><th>Control</th><th>Severity</th><th>Test</th><th>Status</th><th>Source</th></tr></thead>
+  <tbody>
+  {% for item in controls %}{% set c = item.control %}{% set e = item.eff %}
+  <tr>
+    <td class="loc">{{ c.id }}</td>
+    <td>{{ c.title }}</td>
+    <td><span class="sev sev-{{ c.severity.value }}">{{ c.severity.value }}</span></td>
+    <td>{{ c.test_type.value | replace('_', ' ') }}</td>
+    <td><span class="st st-{{ e.status.value }}">{{ e.status.value | status_label }}</span>{% if e.confidence and e.confidence.value == 'limited' %} <span class="muted">(limited)</span>{% endif %}</td>
+    <td class="muted">{{ e.source if e.source != 'none' else '' }}</td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+</section>
+
+<footer>
+Generated {{ generated_at }} by ai-deployment-controls {{ version }}. Probes are read-only and non-destructive. Automated passes marked "limited" only cover what the probe could see. Framework references marked "TODO: verify" have not been confirmed against the source standard.
+</footer>
+</main>
+</body>
+</html>

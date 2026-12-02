@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "fs-root": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.0.0",
+        "/"
+      ]
+    },
+    "fs-home": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.0.0",
+        "~"
+      ]
+    },
+    "fs-mac-home": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.0.0",
+        "/Users/alex/"
+      ]
+    },
+    "fs-win": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.0.0",
+        "C:\\Users\\alex"
+      ]
+    },
+    "fs-ok": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-filesystem@1.0.0",
+        "/Users/alex/projects/site"
+      ]
+    }
+  }
+}

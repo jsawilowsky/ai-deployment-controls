@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Validate control catalog
+        run: controls validate
+      - name: README catalog table is current
+        run: controls catalog --readme README.md --check
+      - name: Tests
+        run: pytest
+      - name: Demo runs
+        run: controls demo --out demo-output
+      - name: Installed wheel includes catalog, templates and demo data
+        run: |
+          python -m venv /tmp/wheel-env
+          /tmp/wheel-env/bin/pip install .
+          cd /tmp && /tmp/wheel-env/bin/controls demo --out /tmp/wheel-demo
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build egress probe image
+        run: docker build -t adc-egress .
+      - name: Probe passes on an internal-only network
+        run: |
+          docker network create --internal adc-isolated
+          docker run --rm --network adc-isolated adc-egress egress --json --timeout 2 --label ci-isolated

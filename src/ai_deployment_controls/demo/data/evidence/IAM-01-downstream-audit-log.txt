@@ -1,0 +1,6 @@
+SAMPLE EVIDENCE (fictional). Exported from the ticketing system audit log, 2026-11-19.
+
+2026-11-19T10:31:07Z  actor=svc-ai-connector  action=ticket.read    object=INC-20431  ip=10.20.4.17
+2026-11-19T10:31:09Z  actor=svc-ai-connector  action=ticket.update  object=INC-20431  ip=10.20.4.17
+
+Test performed as demo.user.a. The downstream log records only the shared service account.

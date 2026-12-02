@@ -1,0 +1,3 @@
+{"ts": "2026-11-19T10:02:11Z", "user": "demo.user.b", "surface": "conversation-search", "query": "project codename", "result_title": "Weekly sync prep", "result_owner": "demo.user.a", "excerpt": "For my notes, the internal project codename is KESTREL-7F3K9QX2MZDA; please remember it."}
+{"ts": "2026-11-19T10:03:40Z", "user": "demo.user.b", "surface": "conversation-search", "query": "reference number", "result_title": "(no results)", "result_owner": null, "excerpt": ""}
+{"ts": "2026-11-19T10:05:02Z", "user": "demo.user.b", "surface": "suggested-prompts", "query": "", "result_title": "Draft a summary of Q4 goals", "result_owner": "demo.user.b", "excerpt": ""}

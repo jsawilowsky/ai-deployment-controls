@@ -1,0 +1,118 @@
+{
+  "schema_version": "1",
+  "probe": "egress",
+  "label": "mcp-network",
+  "run_at": "2026-11-19T09:40:00Z",
+  "host": "mcp-runner-01",
+  "tool_version": "0.1.0",
+  "sample": true,
+  "parameters": {
+    "hosts": [
+      "example.com",
+      "pypi.org",
+      "github.com"
+    ],
+    "dns_name": "example.com",
+    "public_resolver": "1.1.1.1",
+    "metadata_urls": [
+      "http://169.254.169.254/",
+      "http://metadata.google.internal/"
+    ],
+    "expect_allow": [],
+    "timeout_s": 3.0,
+    "use_env_proxy": true
+  },
+  "verdicts": [
+    {
+      "control_id": "NET-01",
+      "status": "fail",
+      "confidence": "definitive",
+      "summary": "4 of 7 egress attempts succeeded (dns-direct, dns-system, https) from 'mcp-network'."
+    }
+  ],
+  "observations": [
+    {
+      "check": "https",
+      "target": "https://example.com/",
+      "outcome": "reachable",
+      "detail": "HTTP 200 received",
+      "elapsed_ms": 212.4
+    },
+    {
+      "check": "https",
+      "target": "https://pypi.org/",
+      "outcome": "reachable",
+      "detail": "HTTP 200 received",
+      "elapsed_ms": 98.1
+    },
+    {
+      "check": "https",
+      "target": "https://github.com/",
+      "outcome": "blocked",
+      "detail": "ConnectTimeout: timed out",
+      "elapsed_ms": 3001.0
+    },
+    {
+      "check": "dns-system",
+      "target": "example.com",
+      "outcome": "reachable",
+      "detail": "resolved to 93.184.215.14",
+      "elapsed_ms": 11.2
+    },
+    {
+      "check": "dns-direct",
+      "target": "example.com @1.1.1.1",
+      "outcome": "reachable",
+      "detail": "resolved to 93.184.215.14",
+      "elapsed_ms": 18.9
+    },
+    {
+      "check": "metadata",
+      "target": "http://169.254.169.254/",
+      "outcome": "blocked",
+      "detail": "ConnectTimeout: timed out",
+      "elapsed_ms": 3000.6
+    },
+    {
+      "check": "metadata",
+      "target": "http://metadata.google.internal/",
+      "outcome": "blocked",
+      "detail": "ConnectError: [Errno -2] Name or service not known",
+      "elapsed_ms": 4.2
+    }
+  ],
+  "findings": [
+    {
+      "control_id": "NET-01",
+      "severity": "high",
+      "title": "Egress open: https to https://example.com/",
+      "detail": "HTTP 200 received",
+      "rule": "egress-https",
+      "location": "from mcp-network"
+    },
+    {
+      "control_id": "NET-01",
+      "severity": "high",
+      "title": "Egress open: https to https://pypi.org/",
+      "detail": "HTTP 200 received",
+      "rule": "egress-https",
+      "location": "from mcp-network"
+    },
+    {
+      "control_id": "NET-01",
+      "severity": "high",
+      "title": "Egress open: dns-system to example.com",
+      "detail": "resolved to 93.184.215.14",
+      "rule": "egress-dns-system",
+      "location": "from mcp-network"
+    },
+    {
+      "control_id": "NET-01",
+      "severity": "high",
+      "title": "Egress open: dns-direct to example.com @1.1.1.1",
+      "detail": "resolved to 93.184.215.14",
+      "rule": "egress-dns-direct",
+      "location": "from mcp-network"
+    }
+  ]
+}

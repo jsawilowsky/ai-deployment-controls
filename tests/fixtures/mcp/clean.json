@@ -1,0 +1,35 @@
+{
+  "mcpServers": {
+    "docs": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@example/mcp-docs@1.2.3",
+        "/srv/projects/handbook"
+      ]
+    },
+    "tickets": {
+      "command": "uvx",
+      "args": [
+        "example-tickets-mcp==0.4.1"
+      ],
+      "env": {
+        "TICKETS_TOKEN": "${TICKETS_TOKEN}"
+      }
+    },
+    "registry": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-e",
+        "MODE=ro",
+        "ghcr.io/example/registry-mcp@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      ]
+    },
+    "remote": {
+      "url": "https://mcp.example.com/sse"
+    }
+  }
+}

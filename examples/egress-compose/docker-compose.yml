@@ -1,0 +1,24 @@
+# Two copies of the egress probe: one on an internal-only network (should PASS),
+# one on the default bridge network (should FAIL).
+#
+#   docker compose -f examples/egress-compose/docker-compose.yml up --build
+#
+# Each container prints its probe result as JSON. Locally, the cloud metadata check is
+# blocked in both containers because there is no metadata service; the HTTPS and DNS
+# checks show the difference.
+services:
+  locked-down:
+    build: ../..
+    image: adc-egress
+    command: ["egress", "--json", "--label", "locked-down", "--timeout", "2"]
+    networks: [isolated]
+
+  open:
+    image: adc-egress
+    depends_on: [locked-down]
+    command: ["egress", "--json", "--label", "open", "--timeout", "2"]
+    networks: [default]
+
+networks:
+  isolated:
+    internal: true
